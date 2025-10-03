@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlasx | Graph Optimizer Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Atlasx</h1>
+      <p>Interactive weighted graph lab for shortest-path and minimum-spanning-tree analysis.</p>
+    </header>
+
+    <section class="panel controls">
+      <label>
+        Nodes
+        <input id="nodes" type="range" min="8" max="22" value="14" />
+        <span id="nodesVal"></span>
+      </label>
+      <label>
+        Edge density
+        <input id="density" type="range" min="15" max="75" value="35" />
+        <span id="densityVal"></span>
+      </label>
+      <label>
+        Mode
+        <select id="mode">
+          <option value="path">Shortest Path (Dijkstra)</option>
+          <option value="mst">Minimum Spanning Tree (Prim)</option>
+        </select>
+      </label>
+      <label>
+        Source
+        <select id="source"></select>
+      </label>
+      <label>
+        Target
+        <select id="target"></select>
+      </label>
+      <label>
+        Speed
+        <input id="speed" type="range" min="1" max="40" value="20" />
+      </label>
+      <div class="buttons">
+        <button id="regen">Generate Graph</button>
+        <button id="solve">Solve</button>
+        <button id="step">Step</button>
+        <button id="toggle">Run</button>
+      </div>
+    </section>
+
+    <section class="panel stats" id="stats"></section>
+
+    <section class="panel canvas-wrap">
+      <canvas id="graph" width="1200" height="640"></canvas>
+      <p class="hint">Blue nodes are visited. Green edges are selected in the final solution.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
